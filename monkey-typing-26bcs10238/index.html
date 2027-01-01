@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Night Rail | Typing Express</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main>
+    <header>
+      <p class="brand">NIGHT RAIL</p>
+      <span class="stars" aria-hidden="true">✦ · ☾</span>
+      <h1>The Typing Express</h1>
+      <p id="station"></p>
+
+      <div class="track" aria-hidden="true">
+        <span id="train">🚂</span>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="stats">
+        <div class="stat">
+          <span>Speed</span>
+          <strong><b id="wpm">0</b> <small>WPM</small></strong>
+        </div>
+
+        <div class="stat">
+          <span>Accuracy</span>
+          <strong id="accuracy">—</strong>
+        </div>
+
+        <div class="stat">
+          <span>Time</span>
+          <strong id="time">0s</strong>
+        </div>
+      </div>
+
+      <p id="sentence"></p>
+
+      <label for="answer">Type the sentence to reach the station.</label>
+
+      <textarea
+        id="answer"
+        rows="2"
+        placeholder="Start typing here..."
+        spellcheck="false"
+        autocorrect="off"
+        autocapitalize="off"
+        autocomplete="off"
+      ></textarea>
+
+      <footer>
+        <p id="message" role="status">Your first letter starts the clock.</p>
+        <button id="next" disabled>Next station</button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
