@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskNest</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <aside>
+        <h2>✓ TaskNest</h2>
+
+        <h3>Projects</h3>
+
+        <form id="projectForm">
+            <input type="text" id="nameInput" placeholder="Project name">
+            <button class="primary">+ Add Project</button>
+            <small id="projectError" role="alert"></small>
+        </form>
+
+        <nav id="projects"></nav>
+    </aside>
+
+    <main>
+
+        <header>
+            <h1 id="heading">My Workspace</h1>
+            <button id="rename">Rename Project</button>
+            <button id="remove" class="danger">Delete Project</button>
+        </header>
+
+        <section>
+            <strong id="summary"></strong>
+            <progress id="bar" aria-label="Project completion"></progress>
+        </section>
+
+        <div class="tools">
+
+            <input type="search" id="search" placeholder="Search tickets...">
+
+            <select id="filter">
+                <option value="All">All Priorities</option>
+                <option>High</option>
+                <option>Medium</option>
+                <option>Low</option>
+            </select>
+
+            <button id="add" class="primary">+ New Ticket</button>
+
+        </div>
+
+        <p id="count"></p>
+
+        <div id="cards"></div>
+
+        <p id="empty"></p>
+
+    </main>
+
+    <dialog id="modal">
+
+        <form id="ticketForm">
+
+            <h2 id="modalTitle">Create ticket</h2>
+
+            <label>
+                Title
+                <input type="text" id="titleInput"
+                    placeholder="Enter ticket title" autofocus>
+            </label>
+
+            <label>
+                Description
+                <textarea id="description" rows="5"
+                    placeholder="Enter ticket description"></textarea>
+            </label>
+
+            <label>
+                Priority
+                <select id="priority">
+                    <option>High</option>
+                    <option selected>Medium</option>
+                    <option>Low</option>
+                </select>
+            </label>
+
+            <small id="ticketError" role="alert"></small>
+
+            <footer>
+                <button type="button" id="cancel">Cancel</button>
+                <button type="submit" id="save" class="primary">
+                    Create ticket
+                </button>
+            </footer>
+
+        </form>
+
+    </dialog>
+
+</body>
+
+</html>

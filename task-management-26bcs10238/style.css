@@ -1,0 +1,329 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+    background: #f5f6fb;
+    color: #20243e;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+aside {
+    background: #181c38;
+    color: white;
+    padding: 28px 20px;
+}
+
+aside h2 {
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+aside h3 {
+    margin-top: 36px;
+    color: #c0c6ed;
+}
+
+main {
+    min-width: 0;
+    padding: 4vw;
+}
+
+h1,
+h2,
+h3,
+button {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+header,
+.tools,
+footer {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+h1,
+#search {
+    flex: 1 1 200px;
+}
+
+input,
+textarea,
+select,
+button {
+    font: inherit;
+    color: inherit;
+    background: white;
+    border: 1px solid #dce0ec;
+    border-radius: 9px;
+    padding: 10px 14px;
+    min-width: 0;
+}
+
+input,
+textarea,
+form select {
+    width: 100%;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #5b4bd6;
+    box-shadow: 0 0 0 3px #5b4bd620;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #eceaff;
+}
+
+.primary,
+nav .active {
+    background: #5b4bd6;
+    color: white;
+    border-color: transparent;
+}
+
+.primary:hover {
+    background: #4939bd;
+}
+
+.danger {
+    color: #bc304a;
+}
+
+.danger:hover {
+    background: #ffe3e8;
+}
+
+:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+form,
+nav {
+    display: grid;
+    gap: 12px;
+}
+
+#projectForm {
+    margin: 16px 0 26px;
+}
+
+#nameInput {
+    color: #20243e;
+}
+
+nav button {
+    text-align: left;
+    background: #292f50;
+    border: 0;
+}
+
+nav button:hover {
+    background: #414875;
+}
+
+small {
+    color: #ba2140;
+}
+
+aside small {
+    color: #ffafba;
+}
+
+small:empty,
+#empty:empty {
+    display: none;
+}
+
+section,
+article,
+dialog,
+#empty {
+    background: white;
+    border: 1px solid #e2e5ef;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 5px 18px #26215108;
+}
+
+section {
+    margin: 26px 0;
+}
+
+progress {
+    width: 100%;
+    height: 14px;
+    accent-color: #6354dc;
+    margin-top: 10px;
+}
+
+#count,
+#empty,
+article p {
+    color: #626981;
+}
+
+#empty {
+    padding: 55px 16px;
+    text-align: center;
+    border-style: dashed;
+}
+
+#cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 18px;
+}
+
+article {
+    display: flex;
+    flex-direction: column;
+    overflow-wrap: anywhere;
+    transition: 0.2s;
+}
+
+article:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px #26215115;
+}
+
+article h3 {
+    font-size: 20px;
+}
+
+article p {
+    white-space: pre-wrap;
+    margin: 8px 0 24px;
+}
+
+article span {
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: 18px;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+.High {
+    background: #ffe3e8;
+    color: #a61938;
+}
+
+.Medium {
+    background: #fff1ce;
+    color: #875000;
+}
+
+.Low {
+    background: #d9f7ed;
+    color: #096650;
+}
+
+.done h3 {
+    text-decoration: line-through;
+    color: #727890;
+}
+
+.done label {
+    color: #087157;
+}
+
+footer {
+    margin-top: auto;
+    justify-content: flex-end;
+}
+
+footer label {
+    margin-right: auto;
+    cursor: pointer;
+}
+
+footer button {
+    padding: 6px 12px;
+}
+
+input[type="checkbox"] {
+    width: auto;
+    accent-color: #087157;
+    cursor: pointer;
+}
+
+dialog {
+    width: min(440px, 92%);
+    color: inherit;
+    padding: 28px;
+}
+
+dialog::backdrop {
+    background: #11163099;
+    backdrop-filter: blur(4px);
+}
+
+dialog label {
+    font-weight: 600;
+}
+
+dialog input,
+dialog textarea,
+dialog select {
+    margin-top: 6px;
+    font-weight: normal;
+}
+
+dialog footer {
+    margin-top: 12px;
+}
+
+@media (max-width: 760px) {
+
+    body {
+        display: block;
+    }
+
+    main,
+    aside {
+        padding: 20px;
+    }
+
+    aside h3 {
+        margin-top: 12px;
+    }
+
+    h1 {
+        flex-basis: 100%;
+        font-size: 26px;
+    }
+
+    button {
+        font-size: 14px;
+    }
+
+    #cards {
+        grid-template-columns: 1fr;
+    }
+}
