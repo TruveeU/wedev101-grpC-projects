@@ -1,0 +1,264 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #1e222a;
+  color: #d1d5db;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.container {
+  width: 100%;
+  max-width: 820px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #e2b714;
+}
+
+.brand h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f3f4f6;
+}
+
+.mode-bar {
+  display: flex;
+  gap: 8px;
+  background-color: #282c34;
+  padding: 6px;
+  border-radius: 8px;
+}
+
+.mode-btn {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.mode-btn:hover {
+  color: #f3f4f6;
+}
+
+.mode-btn.active {
+  background-color: #e2b714;
+  color: #1e222a;
+}
+
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.stat-box {
+  background-color: #282c34;
+  padding: 12px 16px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9ca3af;
+}
+
+.stat-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #e2b714;
+}
+
+.typing-wrapper {
+  position: relative;
+  background-color: #282c34;
+  border: 2px solid #353b45;
+  border-radius: 12px;
+  padding: 28px 24px;
+  cursor: text;
+  transition: border-color 0.2s, opacity 0.2s;
+  opacity: 0.78;
+}
+
+.typing-wrapper.focused {
+  border-color: #e2b714;
+  opacity: 1;
+}
+
+.focus-hint {
+  font-size: 0.85rem;
+  color: #9ca3af;
+  margin-bottom: 12px;
+}
+
+.typing-wrapper.focused .focus-hint {
+  opacity: 0.35;
+}
+
+.words-container {
+  font-family: "Fira Code", "Courier New", monospace;
+  font-size: 1.45rem;
+  line-height: 1.85;
+  user-select: none;
+  word-wrap: break-word;
+}
+
+.letter {
+  color: #6b7280;
+  position: relative;
+  border-bottom: 2px solid transparent;
+}
+
+.letter.correct {
+  color: #4ade80;
+}
+
+.letter.incorrect {
+  color: #f87171;
+  background-color: rgba(248, 113, 113, 0.14);
+  border-radius: 2px;
+}
+
+.letter.current {
+  border-bottom: 2px solid #e2b714;
+  animation: blink-caret 1s infinite;
+}
+
+@keyframes blink-caret {
+  0%, 100% {
+    border-bottom-color: #e2b714;
+  }
+  50% {
+    border-bottom-color: transparent;
+  }
+}
+
+#input-field {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.results-card {
+  background-color: #282c34;
+  border: 1px solid #353b45;
+  border-radius: 10px;
+  padding: 18px 24px;
+}
+
+.results-card.hidden {
+  display: none;
+}
+
+.results-card h2 {
+  font-size: 1.1rem;
+  color: #f3f4f6;
+  margin-bottom: 12px;
+}
+
+.results-grid {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.result-label {
+  display: block;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.results-grid strong {
+  font-size: 1.35rem;
+  color: #e2b714;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.reset-btn {
+  background-color: #e2b714;
+  color: #1e222a;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, background-color 0.2s;
+}
+
+.reset-btn:hover {
+  background-color: #f0c93d;
+}
+
+.reset-btn:active {
+  transform: scale(0.98);
+}
+
+.shortcut-hint {
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+kbd {
+  background-color: #282c34;
+  border: 1px solid #4b5563;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 0.8rem;
+  color: #f3f4f6;
+}
+
+@media (max-width: 600px) {
+  .stats-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .words-container {
+    font-size: 1.15rem;
+  }
+}

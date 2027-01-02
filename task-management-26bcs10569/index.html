@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Management App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h1 class="app-title">Task Manager</h1>
+
+      <form id="project-form" class="project-form" novalidate>
+        <label for="project-name-input" class="sr-only">New project name</label>
+        <div class="project-input-row">
+          <input
+            type="text"
+            id="project-name-input"
+            placeholder="New project name..."
+            autocomplete="off"
+          />
+          <button type="submit" id="add-project-btn">Add</button>
+        </div>
+        <p id="project-error" class="error-msg" aria-live="polite"></p>
+      </form>
+
+      <div class="sidebar-section">
+        <h2>Projects</h2>
+        <ul id="project-list" class="project-list"></ul>
+        <p id="no-projects-msg" class="muted-text">No projects yet. Create one above.</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <header class="workspace-header">
+        <div>
+          <h2 id="active-project-title">Select a Project</h2>
+          <p id="completion-summary" class="summary-text"></p>
+        </div>
+
+        <div class="project-actions">
+          <button type="button" id="rename-project-btn" class="btn btn-secondary" disabled>
+            Rename Project
+          </button>
+          <button type="button" id="delete-project-btn" class="btn btn-danger" disabled>
+            Delete Project
+          </button>
+          <button type="button" id="open-ticket-modal-btn" class="btn btn-primary" disabled>
+            + New Ticket
+          </button>
+        </div>
+      </header>
+
+      <!-- Inline Rename Project Box -->
+      <form id="rename-project-form" class="rename-box hidden" novalidate>
+        <input
+          type="text"
+          id="rename-project-input"
+          placeholder="Enter new project name..."
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-primary">Save</button>
+        <button type="button" id="cancel-rename-btn" class="btn btn-secondary">Cancel</button>
+        <p id="rename-error" class="error-msg" aria-live="polite"></p>
+      </form>
+
+      <!-- Search & Priority Filter Controls -->
+      <section class="controls-bar">
+        <div class="search-box">
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search tickets by title or description..."
+            disabled
+          />
+        </div>
+
+        <div class="filter-box">
+          <label for="priority-filter">Priority:</label>
+          <select id="priority-filter" disabled>
+            <option value="All">All</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+
+        <p id="ticket-count" class="ticket-count"></p>
+      </section>
+
+      <!-- Ticket List -->
+      <section id="ticket-list" class="ticket-list">
+        <div class="empty-state">
+          Create or select a project from the sidebar to view and manage tickets.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Ticket Create / Edit Modal -->
+  <div id="ticket-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">Create Ticket</h3>
+        <button type="button" id="close-modal-btn" class="icon-close" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="ticket-form" novalidate>
+        <div class="form-group">
+          <label for="ticket-title-input">Title</label>
+          <input type="text" id="ticket-title-input" placeholder="e.g. Fix login redirect" />
+          <p id="title-error" class="error-msg"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="ticket-desc-input">Description</label>
+          <textarea
+            id="ticket-desc-input"
+            rows="4"
+            placeholder="Describe the task details..."
+          ></textarea>
+          <p id="desc-error" class="error-msg"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="ticket-priority-input">Priority</label>
+          <select id="ticket-priority-input">
+            <option value="High">High</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Low">Low</option>
+          </select>
+          <p id="priority-error" class="error-msg"></p>
+        </div>
+
+        <p id="ticket-general-error" class="error-msg"></p>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-modal-btn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="save-ticket-btn" class="btn btn-primary">Create Ticket</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
