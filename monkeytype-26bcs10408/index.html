@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keysprint</title>
+<meta name="claude:search" content="Keysprint is a typing speed practice app. Type random words in timed or word-count rounds, then see words per minute, accuracy and the keys you miss most. A clean monospace typing test with light and dark themes.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<main>
+<h1>Keysprint</h1>
+<nav id="nav" aria-label="Test settings"></nav>
+<section id="play">
+<div id="stat" aria-live="off"></div>
+<div id="box"><div id="words"></div></div>
+<input id="in" aria-label="Type the words shown" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+</section>
+<section id="res" hidden aria-live="polite"></section>
+<p><button id="again">Restart</button></p>
+<p id="hint">Click the words and start typing. Esc restarts.</p>
+</main>
+<script src="script.js"></script>
+
+</body>
+</html>

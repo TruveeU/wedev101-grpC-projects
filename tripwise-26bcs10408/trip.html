@@ -1,0 +1,273 @@
+
+<!doctype html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>TripWise</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+
+        <b class="logo">TripWise</b>
+
+        <div class="search">
+            <input
+                id="q"
+                placeholder="Where to? Try Kyoto"
+                autocomplete="off"
+                aria-label="Search a city"
+            >
+
+            <ul id="results"></ul>
+        </div>
+
+        <button data-act="refresh">Refresh</button>
+
+        <button data-act="theme">Light / dark</button>
+
+    </header>
+
+    <nav>
+
+        <button data-view="dash" class="on">
+            Destination
+        </button>
+
+        <button data-view="plan">
+            Itinerary
+        </button>
+
+        <button data-view="compare">
+            Compare
+        </button>
+
+        <button data-view="trips">
+            Saved trips
+        </button>
+
+    </nav>
+
+    <main>
+
+        <section id="dash" class="view on">
+
+            <div class="board">
+
+                <h1 id="flap"></h1>
+
+                <p id="where"></p>
+
+                <time id="clock"></time>
+
+            </div>
+
+            <div id="weather"></div>
+
+            <form id="fx" class="strip" novalidate>
+
+                <label>
+                    Amount
+                    <input name="amount" type="number" step="any">
+                </label>
+
+                <label>
+                    From
+                    <select name="from"></select>
+                </label>
+
+                <label>
+                    To
+                    <select name="to"></select>
+                </label>
+
+                <button class="go">
+                    Convert
+                </button>
+
+                <output></output>
+
+            </form>
+
+        </section>
+
+        <section id="plan" class="view">
+
+            <form id="trip" class="strip" novalidate>
+
+                <label>
+                    Trip name
+                    <input name="name">
+                </label>
+
+                <label>
+                    Start
+                    <input name="start" type="date">
+                </label>
+
+                <label>
+                    End
+                    <input name="end" type="date">
+                </label>
+
+                <label>
+                    Budget (₹)
+                    <input name="budget" type="number">
+                </label>
+
+                <label class="wide">
+                    Notes
+                    <input name="notes">
+                </label>
+
+                <button class="go">
+                    Save trip
+                </button>
+
+                <button type="button" data-act="new">
+                    New trip
+                </button>
+
+            </form>
+
+            <div id="money"></div>
+
+            <div class="bar">
+
+                <button class="go" data-act="add">
+                    Add activity
+                </button>
+
+                <input
+                    id="fdate"
+                    type="date"
+                    aria-label="Filter by date"
+                >
+
+                <select
+                    id="fcat"
+                    aria-label="Filter by category"
+                ></select>
+
+            </div>
+
+            <div id="days"></div>
+
+        </section>
+
+        <section id="compare" class="view">
+
+            <form id="cmp" class="strip" novalidate>
+
+                <label>
+                    First city
+                    <input name="a">
+                </label>
+
+                <label>
+                    Second city
+                    <input name="b">
+                </label>
+
+                <button class="go">
+                    Compare
+                </button>
+
+            </form>
+
+            <div id="versus"></div>
+
+        </section>
+
+        <section id="trips" class="view"></section>
+
+    </main>
+
+    <dialog id="modal">
+
+        <form id="act" novalidate>
+
+            <h2>Activity</h2>
+
+            <label>
+                Title
+                <input name="title">
+            </label>
+
+            <label>
+                Location
+                <input name="place">
+            </label>
+
+            <label>
+                Date
+                <input name="date" type="date">
+            </label>
+
+            <div class="two">
+
+                <label>
+                    Starts
+                    <input name="from" type="time">
+                </label>
+
+                <label>
+                    Ends
+                    <input name="to" type="time">
+                </label>
+
+            </div>
+
+            <div class="two">
+
+                <label>
+                    Category
+                    <select name="cat"></select>
+                </label>
+
+                <label>
+                    Cost (₹)
+                    <input name="cost" type="number">
+                </label>
+
+            </div>
+
+            <label>
+                Notes
+                <input name="note">
+            </label>
+
+            <p class="err"></p>
+
+            <button class="go">
+                Save activity
+            </button>
+
+            <button type="button" data-act="close">
+                Cancel
+            </button>
+
+        </form>
+
+    </dialog>
+
+    <div id="toast" role="status"></div>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>

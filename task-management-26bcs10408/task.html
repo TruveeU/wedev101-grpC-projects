@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar: Project creation and project list -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>Task Manager</h1>
+      </div>
+
+      <form id="project-form" class="project-form" novalidate>
+        <label for="project-name-input" class="sr-only">New project name</label>
+        <div class="project-input-row">
+          <input
+            type="text"
+            id="project-name-input"
+            placeholder="New project name..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary">Add</button>
+        </div>
+        <p id="project-error" class="error-text" aria-live="polite"></p>
+      </form>
+
+      <div class="sidebar-section-label">Projects</div>
+      <ul id="project-list" class="project-list"></ul>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <header class="workspace-header">
+        <div class="workspace-title-group">
+          <h2 id="active-project-title">Select a project</h2>
+          <div id="project-stats" class="project-stats">
+            <span id="ticket-count"></span>
+            <span id="completion-summary"></span>
+          </div>
+        </div>
+
+        <div class="workspace-actions">
+          <button id="rename-project-btn" class="btn btn-secondary" disabled>
+            Rename Project
+          </button>
+          <button id="delete-project-btn" class="btn btn-danger" disabled>
+            Delete Project
+          </button>
+          <button id="new-ticket-btn" class="btn btn-primary" disabled>
+            + New Ticket
+          </button>
+        </div>
+      </header>
+
+      <!-- Search and Priority Filter Bar -->
+      <section class="toolbar">
+        <div class="search-box">
+          <label for="search-input" class="sr-only">Search tickets</label>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search tickets by title or description..."
+            disabled
+          />
+        </div>
+
+        <div class="filter-box">
+          <label for="priority-filter">Priority:</label>
+          <select id="priority-filter" disabled>
+            <option value="All">All</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Ticket Cards Container -->
+      <section id="ticket-list" class="ticket-list">
+        <p class="empty-state">Select or create a project to get started.</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Ticket Create / Edit Modal -->
+  <div id="ticket-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-heading">Create ticket</h3>
+        <button type="button" id="close-modal-btn" class="icon-btn" aria-label="Close modal">
+          &times;
+        </button>
+      </div>
+
+      <form id="ticket-form" novalidate>
+        <div class="form-group">
+          <label for="ticket-title-input">Title</label>
+          <input
+            type="text"
+            id="ticket-title-input"
+            placeholder="Enter ticket title (3–60 characters)"
+          />
+          <p id="ticket-title-error" class="error-text"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="ticket-desc-input">Description</label>
+          <textarea
+            id="ticket-desc-input"
+            rows="4"
+            placeholder="Enter description (5–300 characters)"
+          ></textarea>
+          <p id="ticket-desc-error" class="error-text"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="ticket-priority-input">Priority</label>
+          <select id="ticket-priority-input">
+            <option value="High">High</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Low">Low</option>
+          </select>
+          <p id="ticket-priority-error" class="error-text"></p>
+        </div>
+
+        <p id="ticket-project-error" class="error-text"></p>
+
+        <div class="modal-footer">
+          <button type="button" id="cancel-modal-btn" class="btn btn-secondary">
+            Cancel
+          </button>
+          <button type="submit" id="modal-submit-btn" class="btn btn-primary">
+            Create ticket
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
