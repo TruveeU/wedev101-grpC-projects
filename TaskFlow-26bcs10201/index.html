@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Task Management</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="TaskFlow home">
+        <span class="brand-mark">✓</span><span>TaskFlow</span>
+      </a>
+      <div class="sidebar-heading">
+        <span>YOUR WORKSPACE</span>
+        <button id="addProjectBtn" class="icon-button" title="Add project" aria-label="Add project">+</button>
+      </div>
+      <div id="projectList" class="project-list"></div>
+      <div class="sidebar-bottom">
+        <div class="tip-card">
+          <span class="tip-icon">✦</span>
+          <strong>Stay on track</strong>
+          <p>Small steps add up to big progress.</p>
+        </div>
+        <span class="sidebar-foot">TaskFlow · Your personal workspace</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumbProject">Overview</strong></div>
+        <div class="avatar" title="Your workspace">TF</div>
+      </header>
+
+      <section class="workspace">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow" id="dateLabel">YOUR TASKS</p>
+            <h1 id="workspaceTitle">Welcome to TaskFlow</h1>
+            <p class="subtitle" id="workspaceSubtitle">Create a project to start organising your work.</p>
+          </div>
+          <div class="project-actions" id="projectActions">
+            <button id="renameProjectBtn" class="button button-secondary">Rename project</button>
+            <button id="deleteProjectBtn" class="button button-danger-ghost">Delete project</button>
+          </div>
+        </div>
+
+        <section class="overview-cards" id="overviewCards">
+          <article class="stat-card"><div class="stat-icon blue-icon">▤</div><div><span>Total tickets</span><strong id="totalStat">0</strong></div></article>
+          <article class="stat-card"><div class="stat-icon green-icon">✓</div><div><span>Completed</span><strong id="completedStat">0</strong></div></article>
+          <article class="stat-card"><div class="stat-icon orange-icon">◷</div><div><span>Pending</span><strong id="pendingStat">0</strong></div></article>
+        </section>
+
+        <section class="ticket-section">
+          <div class="section-heading">
+            <div><h2>Tickets</h2><p id="ticketCount">Select a project to view tickets</p></div>
+            <button id="addTicketBtn" class="button button-primary" disabled><span>＋</span> Add ticket</button>
+          </div>
+          <div class="toolbar">
+            <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search tickets by title or description..." disabled /></label>
+            <label class="filter-wrap"><span>Priority</span><select id="priorityFilter" disabled><option value="All">All priorities</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></label>
+          </div>
+          <div id="ticketList" class="ticket-list">
+            <div class="welcome-empty"><div class="empty-illustration">▤</div><h3>Your workspace starts here</h3><p>Create a project from the sidebar to add and manage tickets.</p><button class="button button-primary" id="emptyAddProjectBtn">Create a project</button></div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div id="projectModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="modal">
+      <button class="modal-close" data-close="projectModal" aria-label="Close">×</button>
+      <div class="modal-kicker">WORKSPACE</div>
+      <h2 id="projectModalTitle">Create a project</h2>
+      <p class="modal-description" id="projectModalDescription">Give your project a clear, memorable name.</p>
+      <form id="projectForm" novalidate>
+        <label for="projectName">Project name</label>
+        <input id="projectName" type="text" maxlength="80" placeholder="e.g. Website redesign" autocomplete="off" />
+        <p class="field-error" id="projectError" aria-live="polite"></p>
+        <div class="modal-actions"><button type="button" class="button button-secondary" data-close="projectModal">Cancel</button><button type="submit" class="button button-primary" id="projectSubmit">Create project</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="ticketModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ticketModalTitle">
+    <div class="modal">
+      <button class="modal-close" data-close="ticketModal" aria-label="Close">×</button>
+      <div class="modal-kicker">TICKET DETAILS</div>
+      <h2 id="ticketModalTitle">Create ticket</h2>
+      <p class="modal-description">Add the details so you know exactly what needs to be done.</p>
+      <form id="ticketForm" novalidate>
+        <label for="ticketTitle">Ticket title</label>
+        <input id="ticketTitle" type="text" maxlength="100" placeholder="What needs to be done?" />
+        <p class="field-error" id="titleError" aria-live="polite"></p>
+        <label for="ticketDescription">Description</label>
+        <textarea id="ticketDescription" rows="4" maxlength="400" placeholder="Add a little more detail..."></textarea>
+        <p class="field-error" id="descriptionError" aria-live="polite"></p>
+        <label for="ticketPriority">Priority</label>
+        <select id="ticketPriority"><option value="Medium">Medium</option><option value="High">High</option><option value="Low">Low</option></select>
+        <p class="field-error" id="priorityError" aria-live="polite"></p>
+        <div class="modal-actions"><button type="button" class="button button-secondary" data-close="ticketModal">Cancel</button><button type="submit" class="button button-primary" id="ticketSubmit">Create ticket</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal confirm-modal">
+      <div class="confirm-symbol">!</div>
+      <h2 id="confirmTitle">Are you sure?</h2>
+      <p class="modal-description" id="confirmMessage"></p>
+      <div class="modal-actions"><button id="confirmCancel" class="button button-secondary">Cancel</button><button id="confirmAccept" class="button button-danger">Delete</button></div>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
