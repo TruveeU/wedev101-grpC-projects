@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111315">
+  <title>Type Master — Typing Practice</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-theme="serika">
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Type Master home"><span class="brand-icon">🐵</span> type<span>master</span></a>
+      <div class="tagline">A little practice. A lot of progress.</div>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">YOUR DAILY TYPING SESSION</p>
+      <h1>Find your <span>flow.</span></h1>
+      <p class="subtitle">Slow down, stay accurate, and let your fingers do the talking.</p>
+    </section>
+
+    <section class="typing-card" aria-label="Typing test">
+      <div class="toolbar">
+        <div class="mode-label"><span class="status-dot"></span> TYPING TEST</div>
+        <div class="controls">
+          <label for="testMode">Mode</label>
+          <select id="testMode" aria-label="Test mode">
+            <option value="time">Time</option>
+            <option value="words">Words</option>
+          </select>
+          <label for="duration" id="lengthLabel">Time</label>
+          <select id="duration" aria-label="Test length">
+            <option value="15">15 sec</option>
+            <option value="30" selected>30 sec</option>
+            <option value="60">60 sec</option>
+            <option value="120">120 sec</option>
+          </select>
+          <button id="restartBtn" class="restart-btn" type="button" title="Restart test (Esc)">↻ <span>Restart</span></button>
+        </div>
+      </div>
+
+      <div class="options-row">
+        <label class="toggle"><input id="punctuationToggle" type="checkbox"><span class="switch"></span> punctuation</label>
+        <label class="toggle"><input id="numbersToggle" type="checkbox"><span class="switch"></span> numbers</label>
+        <label class="theme-control" for="themeSelect">Theme
+          <select id="themeSelect" aria-label="Colour theme">
+            <option value="serika">Serika Dark</option>
+            <option value="dracula">Dracula</option>
+            <option value="nord">Nord</option>
+            <option value="light">Light</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span class="stat-value" id="wpm">0</span><span class="stat-name">WPM</span></div>
+        <div class="stat"><span class="stat-value" id="accuracy">100%</span><span class="stat-name">ACCURACY</span></div>
+        <div class="stat"><span class="stat-value" id="time">30</span><span class="stat-name" id="timeCaption">SECONDS</span></div>
+        <div class="stat personal-best"><span class="stat-value" id="personalBest">—</span><span class="stat-name">PERSONAL BEST</span></div>
+      </div>
+
+      <div id="textDisplay" class="text-display" aria-label="Text to type" tabindex="0"></div>
+      <label class="sr-only" for="typingInput">Type the displayed text here</label>
+      <textarea id="typingInput" placeholder="Click here and start typing..." spellcheck="false" autocomplete="off" autocapitalize="off" rows="2"></textarea>
+
+      <div class="typing-hint"><span>TIP</span> The test starts with your first keystroke. Press <kbd>Esc</kbd> to restart or <kbd>Tab</kbd> + <kbd>Enter</kbd> to restart quickly.</div>
+
+      <section id="result" class="result hidden" aria-live="polite">
+        <div class="result-emoji">🎉</div>
+        <h2>Session complete</h2>
+        <p id="resultMessage">Great work. Every session makes you sharper.</p>
+        <div class="result-grid">
+          <div><strong id="resultRaw">0</strong><span>Raw WPM</span></div>
+          <div><strong id="resultNet">0</strong><span>Net WPM</span></div>
+          <div><strong id="resultAccuracy">100%</strong><span>Accuracy</span></div>
+          <div><strong id="resultConsistency">—</strong><span>Consistency</span></div>
+          <div><strong id="resultCorrect">0</strong><span>Correct chars</span></div>
+          <div><strong id="resultIncorrect">0</strong><span>Incorrect chars</span></div>
+          <div><strong id="resultExtra">0</strong><span>Extra chars</span></div>
+          <div><strong id="resultMissed">0</strong><span>Missed chars</span></div>
+        </div>
+        <button id="tryAgainBtn" type="button">Try again <span>↗</span></button>
+      </section>
+    </section>
+
+    <footer>Made for curious minds <span>✦</span> Keep showing up.</footer>
+  </main>
+</body>
+</html>
