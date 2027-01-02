@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Type Master - Monkeytype Clone</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <span class="logo-dot"></span>
+        <h1>Type Master</h1>
+      </div>
+      <div class="mode-bar" aria-label="Timer options">
+        <button class="mode-btn" data-time="15">15s</button>
+        <button class="mode-btn active" data-time="30">30s</button>
+        <button class="mode-btn" data-time="60">60s</button>
+      </div>
+    </header>
+
+    <section class="stats-bar">
+      <div class="stat-box">
+        <span class="stat-label">Time</span>
+        <span class="stat-value" id="timer">30s</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">WPM</span>
+        <span class="stat-value" id="wpm">0</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Accuracy</span>
+        <span class="stat-value" id="accuracy">100%</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Best</span>
+        <span class="stat-value" id="best-wpm">0</span>
+      </div>
+    </section>
+
+    <main class="typing-wrapper" id="typing-wrapper">
+      <div class="focus-hint" id="focus-hint">Click here or start typing to focus</div>
+      <div class="words-container" id="words-container" aria-live="polite"></div>
+      <input
+        type="text"
+        id="input-field"
+        autocomplete="off"
+        autocapitalize="off"
+        autocorrect="off"
+        spellcheck="false"
+        aria-label="Typing input field"
+      />
+    </main>
+
+    <section class="results-card hidden" id="results-card">
+      <h2>Test Complete</h2>
+      <div class="results-grid">
+        <div>
+          <span class="result-label">WPM</span>
+          <strong id="final-wpm">0</strong>
+        </div>
+        <div>
+          <span class="result-label">Accuracy</span>
+          <strong id="final-accuracy">0%</strong>
+        </div>
+        <div>
+          <span class="result-label">Characters</span>
+          <strong id="final-chars">0 / 0</strong>
+        </div>
+      </div>
+    </section>
+
+    <footer class="controls">
+      <button id="reset-btn" class="reset-btn" type="button">Restart Test</button>
+      <p class="shortcut-hint">Shortcuts: <kbd>Esc</kbd> or <kbd>Tab</kbd> + <kbd>Enter</kbd> to restart</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
